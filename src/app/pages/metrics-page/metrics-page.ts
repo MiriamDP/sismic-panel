@@ -10,11 +10,10 @@ import { TopContries } from '../../components/metrics/top-contries/top-contries'
 import { MaxEarthquake } from '../../components/metrics/max-earthquake/max-earthquake';
 import { TimeDistribution } from '../../components/metrics/graphics/time-distribution/time-distribution';
 import { MagnitudeDepth } from '../../components/metrics/graphics/magnitude-depth/magnitude-depth';
-import { EarthquakeEvolution } from '../../components/metrics/graphics/earthquake-evolution/earthquake-evolution';
 
 @Component({
   selector: 'app-metrics-page',
-  imports: [ReactiveFormsModule, FormMetrics, MetricsSummary, TopContries, MaxEarthquake, TimeDistribution,MagnitudeDepth,EarthquakeEvolution],
+  imports: [ReactiveFormsModule, FormMetrics, MetricsSummary, TopContries, MaxEarthquake, TimeDistribution, MagnitudeDepth],
   templateUrl: './metrics-page.html',
   styleUrl: './metrics-page.css',
 })
