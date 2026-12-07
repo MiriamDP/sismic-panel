@@ -109,7 +109,7 @@ export class ComparisonEarthquakeEvolution {
     const sortedKeys = [...keys].sort((a, b) => a.localeCompare(b));
     const styles = getComputedStyle(document.documentElement);
     const primary = styles.getPropertyValue('--color-primary').trim();
-    const success = styles.getPropertyValue('--color-success').trim();
+    const accent = styles.getPropertyValue('--color-accent').trim();
     return {
       type: 'line',
 
@@ -122,7 +122,7 @@ export class ComparisonEarthquakeEvolution {
             data: sortedKeys.map(key => firstMap.get(key) ?? 0),
 
             borderColor: primary,
-            backgroundColor: 'rgba(59, 130, 246, 0.12)',
+            backgroundColor: `color-mix(in srgb, ${primary} 12%, transparent)`,
 
             tension: 0.3,
             fill: false,
@@ -134,8 +134,8 @@ export class ComparisonEarthquakeEvolution {
             label: String(this.secondYear()),
             data: sortedKeys.map(key => secondMap.get(key) ?? 0),
 
-            borderColor: success,
-            backgroundColor: 'rgba(22, 163, 74, 0.12)',
+            borderColor: accent,
+            backgroundColor: `color-mix(in srgb, ${accent} 12%, transparent)`,
 
             tension: 0.3,
             fill: false,

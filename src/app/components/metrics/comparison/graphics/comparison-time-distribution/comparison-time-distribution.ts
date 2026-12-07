@@ -128,7 +128,7 @@ export class ComparisonTimeDistribution {
     const sortedKeys = this.sortKeys([...keys]);
     const styles = getComputedStyle(document.documentElement);
     const primary = styles.getPropertyValue('--color-primary').trim();
-    const success = styles.getPropertyValue('--color-success').trim();
+    const accent = styles.getPropertyValue('--color-accent').trim();
 
     return {
       type: 'bar',
@@ -152,8 +152,8 @@ export class ComparisonTimeDistribution {
             label: String(this.secondYear()),
             data: sortedKeys.map(key => secondMap.get(key) ?? 0),
 
-            backgroundColor: `color-mix(in srgb, ${success} 65%, transparent)`,
-            borderColor: success,
+            backgroundColor: `color-mix(in srgb, ${accent} 65%, transparent)`,
+            borderColor: accent,
             borderWidth: 1,
             borderRadius: 4,
 
