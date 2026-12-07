@@ -33,28 +33,28 @@ export class ComparisonSummary {
         firstValue: first.total_earthquakes,
         secondValue: second.total_earthquakes,
         icon: this.icons_stats.total,
-        decimals: 0
+        compact: true
       },
       {
         title: this.averageLabel(),
         firstValue: first.average_per_hour ?? first.average_per_day,
         secondValue: second.average_per_hour ?? second.average_per_day,
         icon: this.icons.average,
-        decimals: 2
+        compact: false
       },
       {
         title: 'Magnitud media',
         firstValue: first.average_magnitude,
         secondValue: second.average_magnitude,
         icon: this.icons.activity,
-        decimals: 2
+        compact: false
       },
       {
         title: 'Profundidad media',
         firstValue: first.average_depth,
         secondValue: second.average_depth,
         icon: this.icons.depth,
-        decimals: 2
+        compact: false
       }
     ];
 
@@ -67,6 +67,13 @@ export class ComparisonSummary {
     }
 
     return second - first;
+  }
+
+  formatCount(value: number): string {
+    const formatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+    return Math.abs(value) >= 1000
+      ? `${formatter.format(value / 1000)}k`
+      : formatter.format(value);
   }
 
   getPercentage(first: number | null, second: number | null): number | null {
