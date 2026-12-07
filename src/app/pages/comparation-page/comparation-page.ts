@@ -3,7 +3,6 @@ import { EarthquakeComparisonFilters, EarthquakeComparisonMetrics } from '../../
 import { FormComparison } from '../../components/form-comparison/form-comparison';
 import { ComparisonSummary } from '../../components/metrics/comparison/comparison-summary/comparison-summary';
 import { ComparisonEarthquakeEvolution } from '../../components/metrics/comparison/graphics/comparison-earthquake-evolution/comparison-earthquake-evolution';
-import { ComparisonTimeDistribution } from '../../components/metrics/comparison/graphics/comparison-time-distribution/comparison-time-distribution';
 import { ComparisonMagnitudeDepth } from '../../components/metrics/comparison/graphics/comparison-magnitude-depth/comparison-magnitude-depth';
 import { ComparisonTopCountries } from '../../components/metrics/comparison/comparison-top-countries/comparison-top-countries';
 import { ComparisonMaxEarthquake } from '../../components/metrics/comparison/comparison-max-earthquake/comparison-max-earthquake';
@@ -13,12 +12,13 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-comparation-page',
-  imports: [FormComparison, ComparisonSummary, ComparisonEarthquakeEvolution, ComparisonTimeDistribution, ComparisonMagnitudeDepth, ComparisonTopCountries, ComparisonMaxEarthquake, RouterLink],
+  imports: [FormComparison, ComparisonSummary, ComparisonEarthquakeEvolution, ComparisonMagnitudeDepth, ComparisonTopCountries, ComparisonMaxEarthquake, RouterLink],
   templateUrl: './comparation-page.html',
   styleUrl: './comparation-page.css',
 })
 export class ComparationPage {
   hasSearched = signal(false);
+  showFilters = signal(true);
   filterForm = signal<Partial<EarthquakeComparisonFilters>>({
     startDay: 1,
     startMonth: 1,

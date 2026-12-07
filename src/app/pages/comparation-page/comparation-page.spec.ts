@@ -19,4 +19,18 @@ describe('ComparationPage', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should toggle the filters panel', () => {
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+
+    expect(component.showFilters()).toBe(true);
+    expect(button.textContent).toContain('Ocultar filtros');
+
+    button.click();
+    fixture.detectChanges();
+
+    expect(component.showFilters()).toBe(false);
+    expect(button.textContent).toContain('Mostrar filtros');
+    expect(fixture.nativeElement.querySelector('aside')).toBeNull();
+  });
 });

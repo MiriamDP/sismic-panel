@@ -23,7 +23,7 @@
             </span>
 
             <p class="text-xl font-bold">
-              {{ metric.firstValue === null ? '—' : (metric.firstValue | number:'1.2-2') }}
+              {{ metric.firstValue === null ? '—' : (metric.compact ? formatCount(metric.firstValue) : (metric.firstValue | number:'1.2-2')) }}
             </p>
           </div>
 
@@ -33,7 +33,7 @@
             </span>
 
             <p class="text-xl font-bold">
-              {{ metric.secondValue === null ? '—' : (metric.secondValue | number:'1.2-2') }}
+              {{ metric.secondValue === null ? '—' : (metric.compact ? formatCount(metric.secondValue) : (metric.secondValue | number:'1.2-2')) }}
             </p>
           </div>
 
@@ -53,7 +53,7 @@
                   [class.text-error]="difference > 0"
                   class="font-semibold">
 
-              {{ difference > 0 ? '+' : '' }}{{ difference | number:'1.2-2' }}
+              {{ difference > 0 ? '+' : '' }}{{ metric.compact ? formatCount(difference) : (difference | number:'1.2-2') }}
 
             </span>
 

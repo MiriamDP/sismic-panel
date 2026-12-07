@@ -22,7 +22,7 @@ export class ComparisonMagnitudeDepth {
     const second = this.secondData();
     const styles = getComputedStyle(document.documentElement);
     const primary = styles.getPropertyValue('--color-primary').trim();
-    const success = styles.getPropertyValue('--color-success').trim();
+    const accent = styles.getPropertyValue('--color-accent').trim();
 
     return {
       type: 'scatter',
@@ -51,8 +51,8 @@ export class ComparisonMagnitudeDepth {
               y: item.depth
             })),
 
-            backgroundColor: `color-mix(in srgb, ${success} 65%, transparent)`,
-            borderColor: success,
+            backgroundColor: `color-mix(in srgb, ${accent} 65%, transparent)`,
+            borderColor: accent,
 
             pointRadius: 4,
             pointHoverRadius: 7

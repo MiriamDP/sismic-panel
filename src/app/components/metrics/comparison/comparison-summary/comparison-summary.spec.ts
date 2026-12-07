@@ -19,4 +19,10 @@ describe('ComparisonSummary', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('formats total counts with k notation when they reach one thousand', () => {
+    expect(component.formatCount(100000)).toBe('100k');
+    expect(component.formatCount(1500)).toBe('1.5k');
+    expect(component.formatCount(999)).toBe('999');
+  });
 });
